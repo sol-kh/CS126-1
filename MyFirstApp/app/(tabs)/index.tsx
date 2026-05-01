@@ -1,5 +1,5 @@
 import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { HelloWave } from '@/components/hello-wave';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
@@ -8,6 +8,24 @@ import { ThemedView } from '@/components/themed-view';
 import { Link } from 'expo-router';
 
 export default function HomeScreen() {
+  const myName = "Khiem";
+
+  const greet = (name: string) => {
+    return `Hi ${name}! Welcome to Khiem's first mobile app.`;
+  };
+
+  const classmates = ["August", "Marie", "Kayela", "Chelsea"];
+
+  console.log(classmates.map((name) => greet(name)));
+
+  if (classmates.length >= 4) {
+    console.log("We have a good group of classmates!");
+  } else if (classmates.length >= 1) {
+    console.log("We have a few classmates.");
+  } else {
+    console.log("No classmates added yet.");
+  }
+
   return (
     <ParallaxScrollView
       headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
@@ -21,12 +39,14 @@ export default function HomeScreen() {
         <ThemedText type="title">Start of a Mobile App!</ThemedText>
         <HelloWave />
       </ThemedView>
+
       <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">I'm Khiem Ligoton!</ThemedText>
+        <ThemedText type="subtitle">I'm {myName} Ligoton!</ThemedText>
         <ThemedText>
           {`I'm currently a 3rd year Multimedia Arts student. And these are one of the texts I changed as stated by the instructions provided.`}
         </ThemedText>
       </ThemedView>
+
       <ThemedView style={styles.stepContainer}>
         <Link href="/modal">
           <Link.Trigger>
@@ -55,6 +75,7 @@ export default function HomeScreen() {
           {`This is my first time learning how to make a mobile app since I haven't really tried it before, I think this will be a good experience for me.`}
         </ThemedText>
       </ThemedView>
+
       <ThemedView style={styles.stepContainer}>
         <ThemedText type="subtitle">Thank you!</ThemedText>
         <ThemedText>
