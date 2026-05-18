@@ -1,6 +1,9 @@
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useState } from 'react';
 
 export default function HomeScreen() {
+  const [name, setName] = useState('');
+
   return (
     <View style={styles.screen}>
 
@@ -9,16 +12,21 @@ export default function HomeScreen() {
         style={styles.photo}
       />
 
-      <Text style={styles.name}>Khiem Shiana O. Ligotopn</Text>
-      <Text style={styles.course}>MMA Student - A303</Text>
-      <Text style={styles.bio}>
-        I am a Multimedia Arts student who enjoys doing creative projects and playing games.
+      <TextInput
+        style={styles.input}
+        placeholder="Type your name..."
+        value={name}
+        onChangeText={setName}
+      />
+
+      <Text style={styles.greeting}>
+        Hello, {name}!
       </Text>
     </View>
   );
 }
 
-// I replaced the default content with a custom profile layout using Image, Text, and styled components. 05/02/2026
+// I updated the previous profile card I made for Laboratory 2 Acitvity by adding TextInput and useState to make it interactive. 05/18/2026
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
@@ -28,26 +36,23 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   photo: {
-    width: 130,
-    height: 130,
-    borderRadius: 65,
+    width: 90,
+    height: 90,
+    borderRadius: 45,
     marginBottom: 15,
   },
-  name: {
-    fontSize: 20,
+  input: {
+    width: 170,
+    height: 35,
+    borderWidth: 1,
+    borderColor: '#555',
+    backgroundColor: '#fff',
+    paddingHorizontal: 8,
+    marginBottom: 15,
+  },
+  greeting: {
+    fontSize: 18,
     fontWeight: 'bold',
     color: '#111',
-  },
-  course: {
-    fontSize: 14,
-    color: '#555',
-    marginTop: 4,
-  },
-  bio: {
-    fontSize: 14,
-    color: '#333',
-    textAlign: 'center',
-    marginTop: 12,
-    lineHeight: 20,
   },
 });
