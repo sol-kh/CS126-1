@@ -1,11 +1,17 @@
-import { Image, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Image, StyleSheet, Text, TextInput, View, Button, ScrollView } from 'react-native';
 import { useState } from 'react';
 
 export default function HomeScreen() {
   const [name, setName] = useState('');
+  const [count, setCount] = useState(0);
+
+  const message =
+    count > 0
+      ? `${name}, you tapped ${count} times!`
+      : 'Tap the + button to start';
 
   return (
-    <View style={styles.screen}>
+    <ScrollView contentContainerStyle={styles.screen}>
 
       <Image
         source={require('@/assets/images/KhiemPhoto.jpg')}
@@ -20,16 +26,27 @@ export default function HomeScreen() {
       />
 
       <Text style={styles.greeting}>
-        Hello, {name}!
+        {name === '' ? 'Please enter your name' : `Hello, ${name}!`}
       </Text>
-    </View>
+
+      <Text style={styles.message}>
+        {message}
+      </Text>
+
+      <View style={styles.buttonContainer}>
+        <Button title="+" onPress={() => setCount(count + 1)} />
+        <Button title="-" onPress={() => setCount(count - 1)} />
+        <Button title="RESET" onPress={() => setCount(0)} />
+      </View>
+
+    </ScrollView>
   );
 }
 
-// I updated the previous profile card I made for Laboratory 2 Acitvity by adding TextInput and useState to make it interactive. 05/18/2026
+// I updated my previous profile card for Laboratory 3 by adding name input, greeting message, counter buttons, dynamic messages, and ScrollView using useState. 05/18/2026
 const styles = StyleSheet.create({
   screen: {
-    flex: 1,
+    flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: '#f2f2f2',
@@ -42,7 +59,7 @@ const styles = StyleSheet.create({
     marginBottom: 15,
   },
   input: {
-    width: 170,
+    width: '85%',
     height: 35,
     borderWidth: 1,
     borderColor: '#555',
@@ -51,8 +68,18 @@ const styles = StyleSheet.create({
     marginBottom: 15,
   },
   greeting: {
-    fontSize: 18,
-    fontWeight: 'bold',
+    fontSize: 16,
     color: '#111',
+    marginBottom: 10,
+  },
+  message: {
+    fontSize: 15,
+    color: '#333',
+    marginBottom: 12,
+  },
+  buttonContainer: {
+    width: '65%',
+    backgroundColor: '#2196F3',
+    paddingVertical: 8,
   },
 });
